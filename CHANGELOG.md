@@ -1,6 +1,20 @@
 # TRHC A2.1 · Readout history
 
-Pablo Sousa · Retrospective simulation notes. Each tag marks a revision of the readout study.
+Pablo Sousa · Simulation notes. Each tag marks a revision of the readout study.
+
+## R160.19a · Four spins and a light loss I nearly missed
+
+I tried two layouts for four electron spins in the TRHC simulation. In one, I wanted all four to interact as a chain. In the other, I wanted two pairs to work side by side. Spacing that helped the chain made it harder to tell the pairs apart.
+
+I had to separate two questions. Could I prepare the state I wanted? Could I tell what had happened by looking at the light?
+
+For the second question I put four different phase patterns into the simulation. The direct reading looked the same for all four. I added a step to make those differences show up in the light.
+
+I then compared a long measurement with one that stops once both readings look clear enough. They made the same 18 mistakes in 131,072 simulated decisions. The second method used about 39% fewer measurement windows on average.
+
+The part I found most useful was a failure. I took away 20% of the detected events early in each measurement. Changing the order of the exposures brought the number of correct decisions from 89,445 up to 131,038. But when I tied the loss to one setting instead of the time, both orders got exactly 89,229 right. I still need a way to spot that bias.
+
+These are repeat runs under 16 simulated conditions. I supplied the patterns in software. The two pairs still share a sequential readout in this study. I haven’t built the board or measured physical qubits. The test says how well the reader recovered those patterns. It doesn’t establish a quantum speedup.
 
 ## R160.18e · What I learned by checking the light twice
 

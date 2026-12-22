@@ -1,0 +1,15 @@
+revision,simulated_study,condition,event_loss_fraction,method,correct,decisions,mean_windows
+R160.19a,four_phase_patterns,baseline,0,fixed,131054,131072,16384
+R160.19a,four_phase_patterns,baseline,0,adaptive,131054,131072,9995.3125
+R160.19a,four_phase_patterns,early,0.2,original_order,89445,131072,13334.469
+R160.19a,four_phase_patterns,early,0.2,revised_order,131038,131072,10953.688
+R160.19a,four_phase_patterns,late,0.2,original_order,103534,131072,13127.688
+R160.19a,four_phase_patterns,late,0.2,revised_order,131030,131072,10945.625
+R160.19a,four_phase_patterns,phaseA,0.2,original_order,89229,131072,13332.25
+R160.19a,four_phase_patterns,phaseA,0.2,revised_order,89229,131072,13332.25
+R160.19a,four_phase_patterns,equal,0.2,original_order,130995,131072,12030.469
+R160.19a,four_phase_patterns,equal,0.2,revised_order,130995,131072,12030.469
+R160.19a,four_phase_patterns,alternating,0.2,original_order,121094,131072,11756.781
+R160.19a,four_phase_patterns,alternating,0.2,revised_order,131030,131072,10954.125
+R160.19a,four_phase_patterns,alternating,0.13,original_order,129427,131072,11387.562
+R160.19a,four_phase_patterns,alternating,0.13,revised_order,131041,131072,10619.844

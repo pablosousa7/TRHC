@@ -8,7 +8,24 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
-## How I test a reading
+## Latest study · Four simulated spins
+
+I tried a chain of four electron spins and a second layout with two pairs working side by side. They do different jobs. A spacing that helped the chain made it harder to keep the pairs independent.
+
+I tested the reader with four repeatable phase patterns supplied in software. These results describe the two-pair simulation. They belong to a separate test from the bridge example below.
+
+| Readout test | Original | Revised |
+|:--|--:|--:|
+| Phase patterns identified correctly | 131,054 / 131,072 | 131,054 / 131,072 |
+| Average measurement windows per decision | 16,384 | 9,995.31 |
+| Correct with an early 20% loss of light, changing exposure order | 89,445 / 131,072 | 131,038 / 131,072 |
+| Correct with the loss tied to one setting, changing exposure order | 89,229 / 131,072 | 89,229 / 131,072 |
+
+The first two rows compare fixed and adaptive measurements. The last two compare exposure orders using the same adaptive rule. The trials repeat four patterns under 16 conditions in one numerical model. Window counts leave out repositioning, resets and communication.
+
+[Read R160.19a](https://github.com/pablosousa7/TRHC/releases/tag/R160.19a) · [Readout counts](readout.csv)
+
+## Earlier work · The bridge demonstration
 
 For a science fair demonstration, I put a bridge in the simulation. The board has to decide whether to send a visitor across or take the long way around. A bad reading can waste a trip. It can also send someone across a closed bridge. I count those mistakes separately.
 
@@ -45,6 +62,6 @@ If you’ve worked with optical spin readout, what would you measure first when 
 
 ## About these releases
 
-I’m using the tags to document changes to the simulated readout. The first three entries reconstruct the project history from my test records. The board hasn’t been fabricated. These numbers describe decisions in a route demonstration. They don’t measure qubit fidelity or the speed of a quantum processor.
+I’m using the tags to document changes to the simulated readout. The first three entries reconstruct the project history from my test records. The board hasn’t been fabricated. The earlier numbers describe decisions in a route demonstration. They don’t measure qubit fidelity or the speed of a quantum processor.
 
 [Aggregate counts in CSV](results.csv) · [Release history](https://github.com/pablosousa7/TRHC/releases)
