@@ -2,6 +2,18 @@
 
 Pablo Sousa · Simulation notes. Each tag marks a revision of the readout study.
 
+## R160.19b · A change I missed between checks
+
+The hardest case I found this time was a loss of light that went away just before I checked again.
+
+In one simulation the reader got 32,959 out of 131,072 readings right when I checked at the beginning and end of a batch. I moved those checks into the batch and got 130,977 right. I used the same number of checks in both runs.
+
+I also tried changing the light only between checks. That fooled both approaches. In that case I was better off leaving the correction off.
+
+The earlier test with a 20% loss tied to one setting is in the [comparison table](https://github.com/pablosousa7/TRHC/blob/R160.19b/phase-balance.csv) as well. All results are from a simulation with four repeatable patterns. The hardware still needs a physical test.
+
+Pablo Sousa
+
 ## R160.19a · Four spins and a light loss I nearly missed
 
 I tried two layouts for four electron spins in the TRHC simulation. In one, I wanted all four to interact as a chain. In the other, I wanted two pairs to work side by side. Spacing that helped the chain made it harder to tell the pairs apart.

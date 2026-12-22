@@ -8,7 +8,29 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
-## Latest study · Four simulated spins
+## Latest study · What happens when the light comes back?
+
+One line in my last test bothered me. I changed the order of the readings and got exactly the same score twice. Both times the reader missed 41,843 patterns.
+
+I ran that case again with a different way of preparing the measurement. This time I counted 31 misses. Eight of those were patterns the earlier reader got right.
+
+On a separate set of 32 simulated conditions I kept the same cap on the number of measurement windows. With a 20% loss tied to one setting, the score went from 90,825 to 131,052 correct readings out of 131,072. The average number of measurement windows fell from 13,151 to 10,074.
+
+Then I let the light change during a batch and come back before the last check. A check at each end missed the change. I tried spreading the same number of checks through the batch.
+
+| Correct readings out of 131,072 | Checks at both ends | Checks throughout |
+| --- | ---: | ---: |
+| Steady light | 131,062 | 131,056 |
+| Temporary change during the batch | 32,959 | 130,977 |
+| Change only between checks | 32,979 | 33,169 |
+
+That last row is why I’m keeping the correction optional. With the correction switched off, I got 90,294 right in that case. The reference can look perfectly steady while the signal I care about is changing.
+
+Both columns use 12.5% more measurement windows than a fixed reading without checks. All these counts come from repeated trials of four patterns in a simulation. I haven’t measured a physical board.
+
+[Read R160.19b](https://github.com/pablosousa7/TRHC/releases/tag/R160.19b) · [Readout comparisons](phase-balance.csv)
+
+## Earlier study · Four simulated spins
 
 I tried a chain of four electron spins and a second layout with two pairs working side by side. They do different jobs. A spacing that helped the chain made it harder to keep the pairs independent.
 
