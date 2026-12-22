@@ -1,2 +1,3 @@
 test_set,readout_revision,open_cases,unnecessary_detours,closed_cases,incorrect_crossings,detours_corrected_vs_previous,new_detours_vs_previous
 replay,R160.18c,6720,475,40320,0,,
+replay,R160.18d,6720,435,40320,0,44,4

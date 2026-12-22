@@ -14,11 +14,12 @@ For a science fair demonstration, I put a bridge in the simulation. The board ha
 
 ## Same cases, different revisions
 
-I used 47,040 simulated cases as a baseline. Each column counts mistakes for one bridge condition.
+I replayed the same 47,040 cases. The two columns have different denominators because the bridge can only be open or closed on a given trial.
 
 | Readout | Detours when open | Crossings when closed |
 |:--|--:|--:|
 | [R160.18c](https://github.com/pablosousa7/TRHC/releases/tag/R160.18c) | 475 / 6,720 | 0 / 40,320 |
+| [R160.18d](https://github.com/pablosousa7/TRHC/releases/tag/R160.18d) | 435 / 6,720 | 0 / 40,320 |
 
 [Read the revision notes](CHANGELOG.md) · [Aggregate counts](results.csv)
 
