@@ -2,6 +2,16 @@
 
 Pablo Sousa · Retrospective simulation notes. Each tag marks a revision of the readout study.
 
+## R160.18e · What I learned by checking the light twice
+
+I added a second check on the light in the simulation and went back to the same cases. Of the 435 unnecessary detours in 18d, the change fixed 411. It introduced one more. That left **25 detours in 6,720 open cases**.
+
+Then I tried a harder test. In two runs with overlapping faults, 18e took **294 unnecessary detours in 4,608 open cases**. The previous revision took 1,153. Matching decisions one by one showed that 902 got better and 43 got worse.
+
+In the 27,648 closed cases, the count of incorrect crossings went from 19 to zero. I’d be careful with that zero. Both runs used the same model and the same eight test positions.
+
+What I still need to find out is how much light I can use for that second check before it starts making the first reading worse. I haven’t built the board yet.
+
 ## R160.18d · Why I passed on a version with fewer detours
 
 I tried a change that brought unnecessary detours down from 475 to 378. Looking at that number alone, I would have kept it. But it also gave the go-ahead three times when the bridge was closed.

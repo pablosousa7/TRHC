@@ -14,13 +14,37 @@ For a science fair demonstration, I put a bridge in the simulation. The board ha
 
 ## Same cases, different revisions
 
-I replayed the same 47,040 cases. The two columns have different denominators because the bridge can only be open or closed on a given trial.
+I replayed the same 47,040 cases. The second check in 18e corrected 411 detours from 18d and introduced one. The test set had already informed development by then.
 
 | Readout | Detours when open | Crossings when closed |
 |:--|--:|--:|
 | [R160.18c](https://github.com/pablosousa7/TRHC/releases/tag/R160.18c) | 475 / 6,720 | 0 / 40,320 |
 | [R160.18d](https://github.com/pablosousa7/TRHC/releases/tag/R160.18d) | 435 / 6,720 | 0 / 40,320 |
+| [R160.18e](https://github.com/pablosousa7/TRHC/releases/tag/R160.18e) | 25 / 6,720 | 0 / 40,320 |
 
-[Read the revision notes](CHANGELOG.md) · [Aggregate counts](results.csv)
+## When several things go wrong at once
 
-These are simulated readout decisions. I have not fabricated the board.
+I kept the rule I chose after a run at 3% light loss. I tried it at 9% and 13% with fresh random seeds at the same eight test positions. Here are the two runs combined.
+
+| Readout | Detours when open | Crossings when closed |
+|:--|--:|--:|
+| [R160.18d](https://github.com/pablosousa7/TRHC/releases/tag/R160.18d) | 1,153 / 4,608 | 19 / 27,648 |
+| [R160.18e](https://github.com/pablosousa7/TRHC/releases/tag/R160.18e) | 294 / 4,608 | 0 / 27,648 |
+
+The totals hide 43 cases where the change turned a correct decision into a detour. It also fixed 902. The zero in the last column only describes this sample. I use the [revision notes](CHANGELOG.md) to keep track of what went wrong as well as what improved.
+
+## What I still need to measure
+
+![Detail of the simplified board illustration](images/detail.jpg)
+
+*Illustrative detail with approximate placement.*
+
+The model assumes I can check the light without taking much away from the main reading. It also treats the two sources of measurement noise as independent once the amount of light is known. Both assumptions need a bench test.
+
+If you’ve worked with optical spin readout, what would you measure first when both signals dim together? I’d welcome a [discussion in Issues](https://github.com/pablosousa7/TRHC/issues).
+
+## About these releases
+
+I’m using the tags to document changes to the simulated readout. The first three entries reconstruct the project history from my test records. The board hasn’t been fabricated. These numbers describe decisions in a route demonstration. They don’t measure qubit fidelity or the speed of a quantum processor.
+
+[Aggregate counts in CSV](results.csv) · [Release history](https://github.com/pablosousa7/TRHC/releases)
