@@ -1,0 +1,34 @@
+simulation_condition,trials,r160_19b_correct,r160_19c_correct
+steady light,131072,131050,131055
+changing loss between checks,131072,33473,131035
+reversed loss,131072,130982,131033
+stronger loss,131072,130847,130993
+one channel affected,131072,130989,131044
+opposite channels affected,131072,130971,131036
+fast alternating loss,131072,105158,130826
+skewed patterns,131072,9938,124298
+rare patterns,131072,3256,88044
+constant within batch,131072,32110,90241
+constant within batch with steady light,131072,131064,131016
+gradual change,131072,126150,130785
+shuffled patterns,131072,131063,131069
+lower overall light,131072,130737,130922
+only pattern 00 with changing loss,131072,131072,131048
+only pattern 11 with changing loss,131072,1,57756
+two patterns with changing loss,131072,33418,130650
+random gain,131072,120637,130796
+very rare patterns,131072,332,60481
+rare patterns with steady light,131072,131050,131022
+off-grid changes,131072,103528,112493
+slower alternating loss,131072,105217,130769
+faster alternating loss,131072,88650,94234
+alternating every reading,131072,88517,93963
+progressive fade,131072,129968,130455
+dim light,131072,116238,80552
+darkness,131072,0,0
+unaffected checks,131072,90269,131034
+mixed checks,131072,119645,131046
+repeated groups,131072,32078,90000
+missing reference signal,131072,131064,131058
+first path loss,131072,131040,131027
+second path loss,131072,131041,131034

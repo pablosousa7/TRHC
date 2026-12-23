@@ -2,6 +2,12 @@
 
 Pablo Sousa · Simulation notes. Each tag marks a revision of the readout study.
 
+## R160.19c · Repeated readings
+
+I replayed the failure from R160.19b and tested 32 more simulated profiles. With changing light between checks I counted 131,035 correct readings out of 131,072 on the new profiles. In dim light the count dropped from 116,238 to 80,552. The result also depends on which pattern repeats.
+
+[All 33 comparisons](contrast.csv) use the same simulated signal observations for both readers. A reading counts only when both reported values match. Missing answers count as misses.
+
 ## R160.19b · A change I missed between checks
 
 The hardest case I found this time was a loss of light that went away just before I checked again.

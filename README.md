@@ -8,7 +8,26 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
-## Latest study · What happens when the light comes back?
+## Latest study · What if the same reading keeps coming back?
+
+I had a test where the light changed between checks. The last reader did badly on it. I kept the simulated detector counts and changed how I read them. I went from 33,169 correct readings to 131,055 out of 131,072. Four readings I used to get right went the other way.
+
+Then I tried a fresh set of 32 simulated profiles. I also asked a question I'd missed the first time. What happens if the answer stays the same for the whole run?
+
+| Correct readings out of 131,072 | R160.19b | R160.19c |
+| --- | ---: | ---: |
+| Steady light | 131,050 | 131,055 |
+| Loss changes between checks | 33,473 | 131,035 |
+| Loss alternates quickly | 105,158 | 130,826 |
+| Dim light | 116,238 | 80,552 |
+| Only pattern 00, changing loss | 131,072 | 131,048 |
+| Only pattern 11, changing loss | 1 | 57,756 |
+
+That last pair of rows is the one I'm watching. Under the same change in light I missed just 24 readings of one pattern and 73,316 of the other. A test that mixes all four patterns hides how much the reader depends on variety.
+
+Across the [33 simulated conditions](contrast.csv), the new reader did better in 25, worse in seven and tied in one. It can use later readings in the same batch, so I still need to account for that wait. These are simulated readings. I haven't installed this version on a physical board.
+
+## Earlier study · What happens when the light comes back?
 
 One line in my last test bothered me. I changed the order of the readings and got exactly the same score twice. Both times the reader missed 41,843 patterns.
 
