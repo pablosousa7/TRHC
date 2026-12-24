@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When two different inputs look the same
+
+I went back to a light pulse that had fooled the receiver. The input was blank, but the board reported a signal. With the new settings the reading stayed at zero. Then I turned up the drive in a separate test and saw a mistake I care about more. A positive input came back negative.
+
+I set the adjustments aside and tried 1,296 other light patterns, each with a blank, a positive and a negative input. The change fixed 59 readings and broke 20. That took the error count from 148 to 109 out of 3,888 in the simulation.
+
+I also replayed those patterns with noise. The overall error rate fell from 4.09% to 3.10%, mostly because there were fewer false alarms. Two of the four groups got worse. Across 11,943,936 simulated readings per version, the number of sign reversals rose from 2,024 to 2,337.
+
+I’m keeping both versions on the virtual bench. I want to know when the receiver loses the distinction between two inputs and when it still has enough information to make a better decision. I haven’t measured this on a physical board.
+
 ## Bench note · What does the board see when nothing is there?
 
 I started with an empty input. A brief change in the light made the circuit report a positive signal. I could get rid of that error by changing the drive and the gain together. Then I moved the same disturbance a little and got another false signal.
