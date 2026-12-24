@@ -8,6 +8,22 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What changes when the probe draws current?
+
+I added the input stages to the board layout and ran the same disturbances again. The earlier probe had read the signal without drawing any current. That made it a useful reference.
+
+| On the same 3,981,312 simulated readings | Errors | Reversed signs |
+| --- | ---: | ---: |
+| Previous circuit | 77,233 | 527 |
+| Unloaded probe | 23,582 | 59 |
+| New input layout with estimated loading | 23,664 | 59 |
+
+I expected the extra load to hurt more. Component variation turned out to matter more in this model. When I allowed the resistors to vary by up to 1%, I counted 33,415 errors. With a simulated calibration on the same set of parts I counted 23,641.
+
+The timing check caught another problem. Some versions took too long to recover from overload. A faster second stage met the deadline across the range I tested. When I gave it the slower recovery time, it missed the deadline again in some cases.
+
+The board layout now includes the input stages. I’m still modelling the final decision and calibration. I haven’t measured these results on a fabricated board.
+
 ## Bench note · A wrong sign costs more than a missed reading
 
 I went back to the signal before the board makes its decision. Could I tell a brief disturbance from a real change using the readings I already had?
