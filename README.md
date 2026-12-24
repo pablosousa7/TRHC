@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A reset I could miss
+
+If I interrupt a command and then reconnect it, I want the old result to stay off the display until I ask for it again. I looked at the first part of that sequence. Can the board detect the interruption and deliver a reset?
+
+I tried a shorter interruption and a heavier load on the sensor. Then I changed where the contact gets its drive. I kept the same voltage and pulse requirements for both layouts.
+
+| Simulated interruption at 50 pF | Previous layout | Revised layout |
+| --- | ---: | ---: |
+| 10 ns | 390 failures | 0 failures |
+| 9 ns | 44,498 failures | 0 failures |
+
+Each entry covers 124,416 circuit conditions with the same input bias. The two drivers have different electrical ranges. I also ran a comparison with both set to the same output resistance. At 9 ns, I counted 13,601 missed or inadequate resets in 41,472 cases on the earlier layout and zero on the revision.
+
+I can still make it fail. With an 8 ns interruption the revised layout missed the reset requirements in 1,887 cases. The local circuit also draws more current. One number I want to measure is how much of the pulse the receiver loses. My present assumption leaves less than a nanosecond of margin in the 9 ns test.
+
+These results come from the virtual bench. They cover one control path after the command has settled. I haven’t measured a physical board or a spin with this test.
+
 ## Bench note · Where the pulse disappeared
 
 I went back to the 5,063 cases that failed at 45 pF. In 1,512 of them the model delivered no pulse to the latch. In 3,546 the voltage stayed too high. The last five were easy to misread. They reached the right voltage, but the pulses were between 2.657 and 2.695 ns wide. The minimum was 2.7 ns.
