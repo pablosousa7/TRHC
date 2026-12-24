@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I got the weak signal back. Then I checked the blanks.
+
+I used to set the light level at the end of the fibre in the simulation. This time I started at the board’s power supply. Two assemblies with the same circuit could send very different amounts of light to the detector.
+
+I tried turning up the gain. It brought the weakest signal back and pushed the brightest one out of range. So I tried taking a reference reading first and choosing a fixed receiver setting for each assembly. I kept that setting for every pulse, including the blanks.
+
+I set aside eight more simulated assemblies for a final check. With noise off, the shared setting got 959 of 1,280 readings right. It blocked 320 and misread one. With the reference adjustment I got 1,280 right. With noise added, the failure rate fell from 26.60% to 1.72%. I counted every blocked reading as a failure. I ran three sets of noise draws over the same cases.
+
+The part I’m looking at now is what happens when there’s no change to detect. On the six assemblies where both settings let the readings through, false alarms went up from 0.77% to 3.11%. One of those six assemblies actually did better overall with the old setting.
+
+These are simulations of the readout. I still need to find out how much background light reaches the detector in an assembled unit.
+
 ## Bench note · When the old receiver worked better
 
 I had been telling the simulation how much current reached the receiver. That skipped the part I was least sure about. How much light actually makes it back from the sample?
