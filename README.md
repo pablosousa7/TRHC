@@ -8,6 +8,22 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What does the board see when nothing is there?
+
+I started with an empty input. A brief change in the light made the circuit report a positive signal. I could get rid of that error by changing the drive and the gain together. Then I moved the same disturbance a little and got another false signal.
+
+I kept nine groups of light patterns out of the adjustment. They gave me 972 disturbances to try with three inputs each. In simulation, the revised circuit corrected 162 readings and got 86 previously correct ones wrong.
+
+| Readout test | Previous | Revised |
+| --- | ---: | ---: |
+| Errors without added noise, out of 2,916 | 190 | 114 |
+| Error rate with simulated noise | 9.32% | 4.15% |
+| Error rate with noise and wider component variation | 10.50% | 6.23% |
+
+The noise runs repeat the same inputs. They tell me how sensitive the result is to the assumptions in the simulation. I also went back to an older set of 324 readings. Errors there went up from 23 to 26 without added noise.
+
+One detail matters more to me than the average. In 34 readings the last stage saw exactly the same pattern. Half came from an empty input and half from a positive signal. Whatever answer I assign to that pattern, I’ll get at least half of those readings wrong. I need to keep more of the information that reaches the receiver.
+
 ## Bench note · Did I fix the fault or just move it?
 
 I thought I’d fixed a missed signal. Then I moved the disturbance along with the point where the board took its reading. The fault came right back. I could still tell the two directions apart at the inputs, but both came out as zero.
