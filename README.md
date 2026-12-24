@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A fault that ends too soon
+
+I tested the contact again, this time while the board was still deciding whether to show a reading. I opened it and let it close before the decision. By the time the circuit checked, everything looked fine. I’d been checking too late.
+
+I replayed the same simulated signals with two different rules for when to record permission. With the heavier sensor load and a 9 ns break halfway through the wait, the earlier check kept the old reading blocked in all 1,824 timing cases. Waiting until confirmation missed the break in all 1,824. For that comparison I held the assumed loss of pulse width constant.
+
+Then I moved the break closer to the decision and varied the load. In the heavier of the two loads, one nanosecond changed the result. At 42 ns of warning I still had 456 cases out of 5,472 where I couldn’t count on the block arriving in time. At 43 ns that count dropped to zero for the same set of 9 ns interruptions. Shorter interruptions could still slip through even with more warning.
+
+These are timing calculations on the board layout. The checks stop at the inputs of the gate I added. I still need to establish what reaches the display when the two signals arrive almost together.
+
 ## Bench note · What happens when the contact closes again?
 
 I had been shortening the interruption to see how fast the reset could respond. I tried the other direction and left the contact open for 6 ms while holding the command steady.
