@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When the light cuts out just before a reading
+
+I let the second detector veto a reading on a test version of the board. In one dark test, the old circuit accepted a reading in 1,600 of 4,096 combinations of component and supply limits. With the veto connected, that count fell to zero. These are deliberately chosen extremes. They tell me very little about how often this might happen in use.
+
+Then I cut the light just before the circuit sampled the signal. At 1.5 microseconds it still let the signal through. At 2 microseconds it blocked it. The stored result cleared before the display came on in the sustained outages I tested, but another part of the circuit could see a brief pulse in between.
+
+I also checked whether this change made the receiver any better at telling two states apart. In almost twelve million simulated readings, one adjustment saved two errors overall and gave me 24 more readings with the sign reversed. I’m keeping the old receiver as the reference. I want to catch that brief pulse before it can trigger anything downstream.
+
+All of these checks ran in the board simulator. I haven’t measured a physical board yet.
+
 ## Bench note · What happens if the light goes out?
 
 I had a receiver setting that got every one of 3,888 simulated readings right when the two channels saw the same disturbance. Then I turned off the light. The receiver still accepted a reading in 108 of 324 fault checks. I dropped that setting.
