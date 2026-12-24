@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I moved the fibre
+
+I’d been changing the brightness by a few percent in the simulation. This time I moved the end of the fibre and let the optics determine how much light reached each detector.
+
+A shift of five micrometres was enough to show me what I’d missed. In one direction, one channel lost about 0.8% of its light and the other lost about 1.9%. Subtracting the second reading could actually make things worse.
+
+I changed which angles the reference detector could see. Then I set aside a separate set of movements and times to check the idea. I used the same three inputs as before and counted every rejected reading as a failure.
+
+| Simulated receiver | Failures before adding noise | Estimated failure rate with noise |
+|---|---:|---:|
+| Simple opening | 13 of 324 | 6.83% |
+| Shaped opening | 0 of 324 | 1.98% |
+
+That comparison assumes the fibre preserves the angles of the returning light. I also tried the opposite extreme. When I scrambled all the angles, the benefit disappeared in the wider movement test. I still need to find out where an actual assembly sits between those extremes.
+
+There’s a more basic problem too. If I change just the signal channel after the paths separate, the reference misses it. In that test the estimated failure rate was still about 59%. I’m keeping both results here because they tell me which part of the optical path to work on next.
+
 ## Bench note · I moved the same disturbance to the other side of the sample
 
 In the last test, a blank gave me a negative reading. I wanted to know whether I could catch that by watching the light going in.
