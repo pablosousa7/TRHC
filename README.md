@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When the detector saw something that wasn’t there
+
+I started with a blank. I switched on the simulated light and removed the part of the signal that depends on the magnetic field. The board still gave me a positive reading.
+
+The first sample was being taken while the light was coming up. By the time the next one came along, the light was brighter. I was comparing two different moments in the startup.
+
+I changed when the circuit takes its samples and how it holds them. In one of the more difficult startup tests the reading went from 2.75 mV to 0.055 mV. I kept the decision threshold at 0.30 mV. The board stayed neutral on the blank and picked up the weak signal when I put it back.
+
+I can still make it fail by slowing the startup further. I’ve kept that case on the bench. I want to find out how the circuit can tell when the light has settled on its own.
+
+I ran these tests on the virtual board. The actual startup curve is still an open question.
+
 ## Bench note · I had to change where I measured the current
 
 I went back to the test that gave me a zero. I had put a threshold in the simulation and the model ignored everything below it. When I followed the current in the coil from the start, I found it was already at 3.70 mA when I asked the circuit to stop.
