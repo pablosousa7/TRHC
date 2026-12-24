@@ -23,6 +23,8 @@ Then I added noise. On the two troublesome pulses, tested with all three possibl
 
 I used a different set of 1,296 fresh light patterns for each row. Within a row, both circuits saw the same patterns and noise seeds, giving 11,943,936 simulated readings per circuit. The second design cut sign reversals from 2,793 to 1,239 overall. In one group they rose from 555 to 872.
 
+I also looked at the 94 mistakes the second design made in 3,888 readings before I added noise. In six cases a blank produced exactly the same receiver output as 71 negative inputs. I counted eight ambiguous outputs altogether. Even if I picked the most common answer for each output using the whole test set, I’d still get 44 readings wrong. That tells me where to look next. By the time the circuit makes a decision, some of the information is already gone.
+
 I could get the error on the two difficult pulses down to 4.89% by changing one more component. Ten checks that had passed then failed. I kept that change out of the board design. I still need to establish how much variation the receiver can tolerate. All these figures come from simulation.
 
 ## Bench note · What happened when I tried the same pulse with a blank input
