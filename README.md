@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I took some light away after calibration
+
+I wanted to see if the receiver could adjust to a change in the light during a reading. I set it up once, cut the light by 20% and ran the same pulses again. On the weak signal from my last note, the chance of missing it fell from 5.41% with a fixed threshold to 1.27% with the new circuit. Then I tried a blank. False alarms went up from 0.19% to 0.83%.
+
+I ran two groups of simulated assemblies with that loss. Each group had 1,280 test conditions. I counted a blocked reading as a failure and repeated the noise test with three seeds. One in five inputs was blank.
+
+| Simulated group | Fixed threshold | Revised receiver |
+| --- | ---: | ---: |
+| E, average failure rate | 0.0476% | 0.0306% |
+| H, average failure rate | 0.0664% | 0.0353% |
+
+That mix of inputs matters. In group E, if I give a false alarm and a missed signal the same cost and keep the mix within each class, the fixed threshold comes out ahead once about a third of the inputs are blank.
+
+I also found a strong pulse that the revised receiver blocked in a third group. I changed the gain and got the reading back. When I tried that change on group E, the worst case went from 1.27% to 3.61%. I’ve kept both settings in the bench so I can replay that failure. I still need a way to choose the setting before I know what the board will see.
+
+These are simulations of the optical receiver. I haven’t measured a physical board or the fidelity of a single spin.
+
 ## Bench note · What happens if the light changes after setup?
 
 I kept the LED current the same and tried to collect more light. A wider acceptance angle looked promising until I checked the bends in the fibre bundle. All seven paths were too tight for the fibre I wanted to try. I changed the routing above the board and checked the optical coating over the wider range of angles. I also changed how I set the receiver gain.
