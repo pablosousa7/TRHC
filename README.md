@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When the old receiver worked better
+
+I had been telling the simulation how much current reached the receiver. That skipped the part I was least sure about. How much light actually makes it back from the sample?
+
+I changed the bench so I could start with light at the end of the fibre and follow it through the sample to the detector. I picked a low light level using the new receiver, then set aside the adjustment and tried both receivers on two other simulated assemblies.
+
+With noise off, the old receiver got 228 of 640 cases right. It rejected 386 and gave the wrong answer on 26. The new one got all 640 right. I turned the light up and the old one got all 640 right too.
+
+What changed my mind was the blank. With more light and the same random draws scaled to each receiver’s noise level, the old one gave 795 false alarms. The new one gave 1,649,741. Those counts are out of 125,829,120 simulated decisions per receiver, including the cases with a signal. They cover repeated noise draws across the same 640 cases.
+
+I’m keeping both versions on the bench. The missing measurement is the light available at the fibre tip with the board driving the source. Until I have that, I can’t say which receiver I’d put on the board.
+
 ## Bench note · Where the light lands
 
 I went back to the 29 cases that got worse in the last run. I’d been using one number for the field in the diamond. That left me with a question. Would I get the same answer if the detector collected light from the edges too?
