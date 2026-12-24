@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I checked the coil with the indicator off
+
+I had been watching the wrong signal. The indicator could stay dark while another part of the board was still responding to the request.
+
+I followed the path to the coil in the board simulator. In a complete cycle I got the two pulses I expected. With one safeguard bypassed for comparison, I got four. The extra two appeared as the circuit discharged.
+
+Then I moved the interruption close to the start of each pulse. In some cases the switch began conducting just after I had withdrawn the request. I tried an extra discharge path. It helped when it responded early. When I allowed more delay, I found cases where it made things worse.
+
+I’m keeping the change in the simulator for now. I repeated the calculations and checked the current decay with a second method. I still need a measured waveform to check how close the model is to the board. This test covers electrical drive only. I haven’t measured a spin with it.
+
 ## Bench note · I started the next test with the indicator on
 
 My last test ended just before the signal reached the indicator. This time I followed it further. Starting with the display off had hidden a problem. If I interrupted a request for a microsecond and brought it back, the voltage left over from the previous reading could still let the old result through.
