@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What I missed on the first pass
+
+I went back to the blank from the last run. The light looked steady when the board made its decision. It was still changing when the board took the first reading.
+
+I tried giving that early reading less influence. It worked until I let the light rise by half a percent and fall back again. That was enough to fool my first design. I kept this example and changed how the circuit combines the readings.
+
+With the same slow startup, the simulated blank went from +0.469 mV to +0.002 mV. I also checked a weak signal that the earlier version missed. This time it came through with the correct sign. Both values are referred to the input. The gain changed, so I checked the result against the old threshold as well.
+
+I set aside 288 more conditions to check the revised circuit. The earlier version ran out of electrical margin in four. The revision kept its margin in all 288. I can make it lose margin in three by adding another 30 µV of uncertainty to each reading.
+
+These are circuit simulations. I still need to establish how much noise the detector actually contributes. I also have a slower startup that gives a false reading in the opposite direction.
+
 ## Bench note · When the detector saw something that wasn’t there
 
 I started with a blank. I switched on the simulated light and removed the part of the signal that depends on the magnetic field. The board still gave me a positive reading.
