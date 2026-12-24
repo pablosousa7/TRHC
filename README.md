@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What did I lose by cutting false alarms?
+
+I’d been treating every drop in the signal the same way. This time I let the circuit keep track of when part of the readout went out of range. I kept the old version on the bench so I could feed both versions the same disturbances.
+
+I tried 432 new light patterns. For each one I ran a blank and a signal in each direction. The number of wrong readings went from 107 to 86 out of 1,296. When I repeated the test with noise, the error rate went from 11.80% to 10.68%.
+
+The short pulses gave me a reason to slow down. In that part of the noise test, the revised circuit made 70,580 fewer false alarms and missed 34,568 more of the signals I inserted. That’s about one extra miss for every two false alarms I got rid of.
+
+I’ve kept both versions. I want to know what happens during that pulse before I decide which one belongs on the board. These results come from a circuit simulation. The noise runs reuse the same 432 patterns.
+
 ## Bench note · When a stronger signal looks like zero
 
 I found a problem in the way I was reading the board. A strong disturbance could push the signal so far out of range that it counted the same as silence. My first change caught more signals. It also got the direction wrong more often once I added noise. That’s a bad trade for this readout.
