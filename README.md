@@ -8,6 +8,27 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When the detector sees too much light
+
+I thought sending more light back through the sample would make the weak readings easier to pick up. It did. Then I tried the brightest assembly in the simulation. The receiver went out of range on every one of its 160 inputs.
+
+I tried changing the receiver on its own and got a slightly higher error rate. What helped was setting it up once for the light each assembly actually collected in the model. I left that setting alone for all 160 inputs, including the ones where the receiver should have stayed quiet.
+
+| Simulated conditions | Earlier design | Revised design |
+|---|---:|---:|
+| 42 °C | 0.758% | 0.191% |
+| 45 °C | 1.194% | 0.213% |
+| 49 °C | 0.550% | 0.106% |
+| 44 °C, a separate check | 1.242% | 0.241% |
+
+Each row covers eight simulated assemblies with the same tip geometry. I used the same noise draws on both sides and counted a blocked reading as a failure. I changed several conditions along with temperature, so the table can’t tell me what temperature alone did.
+
+The average hides a case I care about. On the last check, one input with no signal still had a 6.28% chance of a false alarm in the model. I can move the threshold again, but that also makes it easier to miss a weak signal.
+
+The choice of tip matters. With a straight tip and the same receiver setting, the model missed one weak input about 98% of the time. That geometry is outside the table.
+
+These are simulations of the optical receiver for an ensemble of spins. I still need to establish how much stray light gets through the actual optical assembly.
+
 ## Bench note · The pulse I kept coming back to
 
 I went back to the six simulated assemblies where I had been getting false alarms. Changing how I excited the sample helped when there was a signal. On the blanks I got exactly the same count of mistakes. I changed the receiver too, and the false alarm rate on those six fell from 3.11% to 0.35%.
