@@ -8,6 +8,22 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · When a stronger signal looks like zero
+
+I found a problem in the way I was reading the board. A strong disturbance could push the signal so far out of range that it counted the same as silence. My first change caught more signals. It also got the direction wrong more often once I added noise. That’s a bad trade for this readout.
+
+I tried a second adjustment on the same layout. I put more distance between the decision thresholds and checked it against the original circuit on three fresh sets of disturbances.
+
+| Simulation | Previous circuit | Second adjustment |
+| --- | ---: | ---: |
+| Wrong readings without added noise | 123 / 972 | 92 / 972 |
+| False alarms in that run | 22 | 23 |
+| Wrong readings with noise | 16.19% | 12.66% |
+
+I used 324 disturbance profiles, each with a blank and two signal directions. I replayed them with the same noise on both circuits. Those repeats tell me how the circuit behaves under the noise I modeled. They don’t give me millions of different environments.
+
+What I’m looking at next is the extra false alarm. A short change in the light can still look like a real signal. These are board simulations. I haven’t measured the error on a built board.
+
 ## Bench note · Where did the signal go?
 
 I connected a new readout to both decision lines in the board simulator. I wanted to see if the information I could see with the probe would survive the trip to the output.
