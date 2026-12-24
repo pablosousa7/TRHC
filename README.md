@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Did I fix the fault or just move it?
+
+I thought I’d fixed a missed signal. Then I moved the disturbance along with the point where the board took its reading. The fault came right back. I could still tell the two directions apart at the inputs, but both came out as zero.
+
+I changed how the circuit combines the readings. I used one set of 108 light patterns to work on that fault, then tried another 108 around the same part of the cycle. Each pattern got three runs, one with no signal and one in each direction. On that second set the number of errors went from 43 to zero without added noise. With simulated noise, the error rate fell from 16.01% to 4.13%.
+
+I also tried 108 patterns spread across a wider interval. That test told a different story. Errors went from 26 to 23 without added noise, but the noisy result got a little worse, from 10.66% to 10.80%. I’m keeping both versions on the bench.
+
+Those comparisons use the same capture timing. Each noisy row below compares the same set of inputs over 1,990,656 simulated readings per version. Repeating the noise doesn’t give me more distinct light patterns.
+
+| Test | Earlier circuit | Revised circuit |
+| --- | ---: | ---: |
+| New patterns near the fault, errors with noise | 318,720 | 82,299 |
+| Wider interval, errors with noise | 212,190 | 214,945 |
+
+I ran these tests on the virtual board. I haven’t measured the error of a built device against the simulation.
+
 ## Bench note · What did I lose by cutting false alarms?
 
 I’d been treating every drop in the signal the same way. This time I let the circuit keep track of when part of the readout went out of range. I kept the old version on the bench so I could feed both versions the same disturbances.
