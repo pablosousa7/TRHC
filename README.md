@@ -8,6 +8,24 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A wrong sign costs more than a missed reading
+
+I went back to the signal before the board makes its decision. Could I tell a brief disturbance from a real change using the readings I already had?
+
+The first result looked good until I counted how often I got the sign backwards. In one noisy simulation the error count fell from 67,935 to 16,061, but the number of reversed signs rose from 435 to 1,383. I changed how I handle close calls and set aside a fresh set of inputs for the comparison.
+
+On those 3,888 new simulated readings, the circuit in my layout got 64 wrong. The revised probe got 9 wrong. It fixed 59 readings and broke 4 that the circuit had right. I counted every missed signal as an error.
+
+I then ran the same inputs through 1,024 noise draws each. Here’s the trade I’m making.
+
+| Readout in simulation | All errors | Reversed signs within those errors |
+| --- | ---: | ---: |
+| Circuit in the layout | 77,233 | 527 |
+| Probe, without the safeguard | 17,732 | 955 |
+| Probe, with the safeguard | 23,582 | 59 |
+
+I’d keep the safeguard for the next circuit test. One family of disturbances still gave me 16 reversed signs against 8 on the existing path. And the probe draws no current from the circuit in this simulation. I need to find out how much of the improvement survives when I connect a real load to those nodes.
+
 ## Bench note · Why the same 49 errors kept coming back
 
 I changed the light monitor and ran the same 3,888 simulated readings again. I got the same 49 wrong. In 30 cases I saw a signal where there was none. In the other 19 I missed a signal. I never confused the two polarities.
