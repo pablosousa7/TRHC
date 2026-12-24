@@ -8,6 +8,22 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What got through on a blank
+
+One strong pulse kept getting rejected in the simulation. I moved the receiver’s operating point and kept the gain the same. The pulse came through on all three time steps I tried. The weak pulse from my last note still had about a 1.27% chance of being missed with 20% of the light gone.
+
+Then I left the signal blank and changed the light partway through the reading. I tried six changes at 18 different times. Here’s what came back.
+
+| Simulated receiver | Correct zeros | False signals | Blocked or out of range |
+|---|---:|---:|---:|
+| Previous setting | 41 | 43 | 24 |
+| Shifted operating point | 41 | 47 | 20 |
+| Extra protection on both outputs | 3 | 30 | 75 |
+
+I checked the four readings that changed. In each one the light went up 5%. The earlier setting flagged the reading as invalid. The new one gave me a negative signal when there was nothing to detect.
+
+I’m keeping the previous setting for now. The next thing I want to measure is how much the light itself changes while I’m reading the signal. I chose these 108 disturbances to look for failures. I still need measurements to find out how often those changes occur on a built board.
+
 ## Bench note · I took some light away after calibration
 
 I wanted to see if the receiver could adjust to a change in the light during a reading. I set it up once, cut the light by 20% and ran the same pulses again. On the weak signal from my last note, the chance of missing it fell from 5.41% with a fixed threshold to 1.27% with the new circuit. Then I tried a blank. False alarms went up from 0.19% to 0.83%.
