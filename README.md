@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Where the light lands
+
+I went back to the 29 cases that got worse in the last run. I’d been using one number for the field in the diamond. That left me with a question. Would I get the same answer if the detector collected light from the edges too?
+
+I changed the board layout near the sample and ran the old and new layouts through the same simulation. I kept the available drive power fixed. With light collected from a small central region, the estimated error rate fell from 0.405% to 0.022%. I repeated the comparison over the full face of the crystal. The previous layout missed a weak signal that the new one picked up.
+
+Then I tried a less forgiving assembly. I took the case with the weakest field at the centre from a separate set of 6,144 variations. With the full face in view, 15 of 160 conditions lost their electrical margin. A different threshold recovered all 15, but it also made the detector more likely to report a signal on a blank.
+
+Each noise comparison used the same draws for both layouts, with three seeds and equal weight for all 160 conditions. The light profiles are assumptions. I still need to measure where the light actually comes from in the assembled head before I choose a threshold for it.
+
 ## Bench note · One more check on the blank
 
 I kept the slow startup that fooled the last version. This time I varied how fast the light came on and how fast the detector responded to the field. I wanted to find out whether fixing the blank would also erase a weak signal.
