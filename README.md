@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A different result at the receiving end
+
+I moved the simulated probe from the sensor input to the device it drives. I had been timing the interval between two threshold crossings. What I needed to know was whether the next device actually received a usable signal. Two more cases failed when I included the load on that line.
+
+I tried letting the line return to its resting voltage more slowly. In one simulation I shortened the drive pulse by 3.1 ns and all 5,184 cases still met the electrical checks. At 3.7 ns, 607 failed. In 559 of those, the voltage never got low enough. The other 48 reached the required low voltage but failed the pulse width check.
+
+I chose the parts using these cases. The amount of shortening is an assumption I varied. I still need the actual pulse shape. I also saw a current spike at startup that would be easy to miss if I only looked at a circuit that was already running.
+
+This is a simulation of the control input. It tells me nothing about how accurately the board can read a spin.
+
 ## Bench note · A pulse I kept missing
 
 I shortened the interruption at one input until my simulated circuit missed it every time. Changing one part made the input more sensitive. It also brought the starting voltage so close to the switching point that sometimes the input wasn't ready for the next event.
