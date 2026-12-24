@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What was I measuring against?
+
+I kept the switch opening at 10 ns and changed the load on the input. At 30 pF the circuit missed 13,598 of the 41,472 cases I tried. I had been letting the signal and the voltage I measured it against drift apart. Changing the source of that reference alone brought the misses down to 3,472. After I adjusted the input network, the simulation caught all 41,472 openings.
+
+Then I tried 35 pF. The adjusted circuit missed 6,208. Moving the reference on its own actually made things worse at that load.
+
+I used a 5 ns allowance for pulse shortening throughout this comparison. I picked the component values using the simulation. Three further batches of 4,096 cases passed with loads between 16 and 30 pF. They all use the same electrical model, so they share its blind spots. I still need to check the switching waveform and the startup current against measurements.
+
+This test covers one control input on the board. It doesn’t measure qubit performance.
+
 ## Bench note · A different result at the receiving end
 
 I moved the simulated probe from the sensor input to the device it drives. I had been timing the interval between two threshold crossings. What I needed to know was whether the next device actually received a usable signal. Two more cases failed when I included the load on that line.
