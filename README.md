@@ -8,6 +8,24 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · One command, two crossings
+
+I thought I could fix a current peak by changing one resistor. Then I disconnected the long trace in the simulation. The peak dropped, but it was still above my target. That sent me back to the short piece of copper right at the controller.
+
+I tried a different way of sending the command. In one of the fastest cases I noticed something odd. The voltage reached the margin I had set, dipped back under it and crossed it again. I could still see both crossings when I cut the time step from 4 to 0.5 picoseconds. I wanted one clean crossing before I could trust the timing.
+
+I kept the total resistance the same, changed where it sat along the trace and tried a small filter. After choosing the values I set aside the cases I had used to adjust them. I ran both versions on three fresh batches of simulated signals, with the same inputs in each pair.
+
+| Batch | Cases | Control failures | Revised circuit failures |
+| --- | ---: | ---: | ---: |
+| A | 4,096 | 193 | 0 |
+| B | 4,096 | 161 | 0 |
+| C | 4,096 | 183 | 0 |
+
+There was a tradeoff. The highest current at the controller pin across those batches went from 6.73 to 7.10 mA. In a separate test, the circuit further down the line still missed 5,063 of 124,416 cases at the heaviest load I tried.
+
+All of this is from the virtual bench. The test tracks the voltage margin on a control line. I haven’t measured it on a fabricated board or established how accurately it predicts a spin measurement.
+
 ## Bench note · I was looking too early
 
 My first pass rejected every one of the 30,720 combinations I tried. I went back to the waveforms. Some pulses lasted long enough, but they started later than the window I had picked for the test. I kept the required duration and let the window move. That left 2,954 combinations worth a closer look.
