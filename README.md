@@ -8,6 +8,21 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Two interruptions in the same reading
+
+I went back to the 41 nanoseconds I reported below. I had let the detector current fall in a single step. When I stretched that transition to 160 nanoseconds in the simulation, 74 of the 512 cases missed the original deadline.
+
+I changed three component values and kept the board layout. This time I interrupted the light twice, for 1.5 microseconds each time. I let the charge left by the first interruption carry over into the second. I counted a pair only if the monitor registered the first loss on time, recovered before the next one and registered that loss on time too.
+
+| Time with the light back on | Previous circuit | Revised circuit |
+| --- | ---: | ---: |
+| 1.5 microseconds | 5,850 of 9,000 | 6,516 of 9,000 |
+| 2 to 3 microseconds | 8,777 of 9,000 | 9,000 of 9,000 |
+
+I used the same simulated conditions for both circuits in each row. With the shorter gap, the revised monitor still missed the separation in 2,484 cases. The first interruption had already triggered the block request in all of them. That distinction matters if I want to use the monitor to count events.
+
+In a second sweep, the slowest recovery I found was about 1.79 microseconds. The 49 errors in the original 3,888 readings remain. I’m using two microseconds as a working interval for the next bench checks. These timings come from the circuit model. I haven’t measured a physical board yet.
+
 ## Bench note · The blank reading that changed my mind
 
 My first change caught a short interruption in the light. Then a blank sample turned positive. I’d changed the electrical load on the detector. I corrected that and ran the old samples again.
