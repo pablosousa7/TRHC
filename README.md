@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I was looking too early
+
+My first pass rejected every one of the 30,720 combinations I tried. I went back to the waveforms. Some pulses lasted long enough, but they started later than the window I had picked for the test. I kept the required duration and let the window move. That left 2,954 combinations worth a closer look.
+
+I then changed the input circuit and routed the new parts on a working copy of the board. With a 35 pF input load, the previous design had failed 6,208 of 41,472 cases. I ran those conditions again with the revised layout, this time at three different loads on the reference input. All three sets passed. At 45 pF the revised design failed 6,539 of 124,416 cases.
+
+I also checked the pulse duration by solving the circuit a second way. The two calculations agreed closely. They can still be wrong together if the model leaves out something important. The switching response of the actual devices is one thing I still need to measure.
+
+These are simulations of the control circuit. I haven’t measured the board’s quantum performance.
+
 ## Bench note · What was I measuring against?
 
 I kept the switch opening at 10 ns and changed the load on the input. At 30 pF the circuit missed 13,598 of the 41,472 cases I tried. I had been letting the signal and the voltage I measured it against drift apart. Changing the source of that reference alone brought the misses down to 3,472. After I adjusted the input network, the simulation caught all 41,472 openings.
