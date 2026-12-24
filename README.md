@@ -8,6 +8,24 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Where did the signal go?
+
+I connected a new readout to both decision lines in the board simulator. I wanted to see if the information I could see with the probe would survive the trip to the output.
+
+I kept one set of disturbances out of the design search. The old circuit missed 73 of 324 decisions there. The new one missed 56. The separate probe still did better, with 11 misses.
+
+Then I replayed the same set with noise. I gave all three readers the same noisy samples each time.
+
+| Reader | Error rate in the simulation |
+| --- | ---: |
+| Previous circuit | 26.91% |
+| Revised circuit | 20.04% |
+| Separate probe | 8.14% |
+
+I had been watching for a positive signal coming out negative, or the other way around. That happened much less often. Now most of the errors look like silence. The signal is there and the circuit reports zero. That’s what I’m looking into next.
+
+I ran this with three noise seeds. The number of distinct disturbances is still 108. I haven’t built the board yet, and the model doesn’t capture all the effects of connecting the extra electronics.
+
 ## Bench note · A pulse came back
 
 I tried changing the light while the board was reading a signal. At first I left the light at its new level. Then I let it come back before the readout finished. That second test caught something I would have missed.
