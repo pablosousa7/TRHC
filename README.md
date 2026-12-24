@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What happens if the light changes after setup?
+
+I kept the LED current the same and tried to collect more light. A wider acceptance angle looked promising until I checked the bends in the fibre bundle. All seven paths were too tight for the fibre I wanted to try. I changed the routing above the board and checked the optical coating over the wider range of angles. I also changed how I set the receiver gain.
+
+I used the same four groups of simulated assemblies as in my previous note. With the tapered tip, the average failure rate fell from 0.188% to 0.0102%. Those groups already informed the design, so I tried a fifth group with extra losses at both ends. There the average went from 0.481% to 0.038%. One blank still had a 1.33% chance of triggering a false alarm in the model.
+
+I tried taking 20% of the light away at two different points. The receiver saw the same dim signal in both tests. When I set it up first and then cut the light, the error on that signal went from 0.44% to 5.41%. When I set it up with the loss already present, it came down to 1.27%. There was a catch. On a blank input the false alarm rate rose from 0.19% to 1.06%. That tradeoff is what I’m working on now.
+
+The straight tip still failed on that input with the settings for the tapered tip. I’m keeping it in the bench as a control. All of these figures come from the optical readout simulation. I haven’t measured a physical assembly.
+
 ## Bench note · When the detector sees too much light
 
 I thought sending more light back through the sample would make the weak readings easier to pick up. It did. Then I tried the brightest assembly in the simulation. The receiver went out of range on every one of its 160 inputs.
