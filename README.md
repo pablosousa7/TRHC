@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I started the next test with the indicator on
+
+My last test ended just before the signal reached the indicator. This time I followed it further. Starting with the display off had hidden a problem. If I interrupted a request for a microsecond and brought it back, the voltage left over from the previous reading could still let the old result through.
+
+I changed the circuit so a returning request has to get its own confirmation. I ran 1,088 request profiles in the simulator, each with 512 variations of the display circuit. In the model, 776 profiles were blocked pending confirmation and all 276 profiles with a confirmed new cycle could proceed.
+
+That leaves 36 I can’t call either way. Most involved a 50 ns interruption. Four were close to the point where the circuit decides whether a new cycle has started. I also saw a higher peak current in the revised control path.
+
+This checks the electrical signal that enables the indicator. The optical readout and the signal that arms the spin experiment need separate checks. I haven’t measured either one on a finished board.
+
 ## Bench note · A fault that ends too soon
 
 I tested the contact again, this time while the board was still deciding whether to show a reading. I opened it and let it close before the decision. By the time the circuit checked, everything looked fine. I’d been checking too late.
