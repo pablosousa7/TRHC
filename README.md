@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · The fault moved
+
+When I changed the circuit and repeated the interruption at exactly the same time, the simulation showed no current.
+
+I checked when the new circuit actually started to conduct. It was a little later. So I moved the interruption by the same amount and ran the test again. The pulse was still there.
+
+At the nominal settings the simulated peak fell from about 3.05 mA to 0.34 mA. I also found conditions where a slow response made the change worse. I’ve kept both tests on the board view because I want to see when the improvement disappears.
+
+Those numbers come from an electrical model. I’m still working out how much the remaining pulse could disturb the experiment.
+
 ## Bench note · I checked the coil with the indicator off
 
 I had been watching the wrong signal. The indicator could stay dark while another part of the board was still responding to the request.
