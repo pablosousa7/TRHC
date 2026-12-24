@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · One more check on the blank
+
+I kept the slow startup that fooled the last version. This time I varied how fast the light came on and how fast the detector responded to the field. I wanted to find out whether fixing the blank would also erase a weak signal.
+
+In the circuit simulation, the blank now reads −0.053 mV, inside the neutral range. The two weak signals came through with opposite signs, as expected. The circuit takes about 96 µs longer to report a result under nominal conditions.
+
+I then added an estimate of detector noise. Across 160 test conditions, the simulated error rate fell from 4.34% to 0.45%. I used the same noise draws for each revision and gave every test condition equal weight. The new version made fewer errors in 49 conditions, more in 29 and the same number in 82.
+
+One of those 29 matters to me. It’s a blank that the previous version already handled well. The revised circuit also accepts a narrower range of light levels. I’ve kept both versions on the virtual bench while I work on that tradeoff.
+
+The noise estimate covers three sources. I still need a measured noise spectrum for this assembly before I can say how often the physical board would get it wrong.
+
 ## Bench note · What I missed on the first pass
 
 I went back to the blank from the last run. The light looked steady when the board made its decision. It was still changing when the board took the first reading.
