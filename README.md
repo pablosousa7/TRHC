@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What happens if the light goes out?
+
+I had a receiver setting that got every one of 3,888 simulated readings right when the two channels saw the same disturbance. Then I turned off the light. The receiver still accepted a reading in 108 of 324 fault checks. I dropped that setting.
+
+I also gave the original circuit the same lighting conditions as a new optical design. The original missed two readings. The new design missed thirty. I would have drawn the wrong conclusion if I had changed the lighting along with the hardware.
+
+I can now watch a second electrical signal in the board simulator. It caught every complete blackout I checked. It can still look healthy when only the main path is blocked. I’ve kept it as a diagnostic while I work out how to use both signals together.
+
+I checked the decisions at three time resolutions. In a separate noise simulation with nearly twelve million readings per setting, adding the load of that probe cost 288 extra errors. I’m keeping the previous circuit as my reference. Physical measurements are still pending.
+
 ## Bench note · I stopped assuming every reading started from zero
 
 I went back to the two light pulses that gave me the same reading. I found an assumption in my simulation that I should have questioned sooner. I was starting each measurement with the sampling capacitors discharged. On the next reading, some of the previous charge can still be there.
