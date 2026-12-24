@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A pulse I kept missing
+
+I shortened the interruption at one input until my simulated circuit missed it every time. Changing one part made the input more sensitive. It also brought the starting voltage so close to the switching point that sometimes the input wasn't ready for the next event.
+
+I tried changing two parts together. On the same 1,728 combinations of electrical assumptions, the original input missed every event. One pair passed 1,726 checks. Another passed all 1,728. I used those cases to choose the parts. The count tells me how the design behaves on that grid.
+
+Then I increased the load one step past the grid. Six of 288 simulated pulses came out too short. I left that test on screen. There’s another cost too. In the nominal simulation the revised input draws about 2.7 times as much steady current.
+
+I'm keeping the change in the simulator for now. The calculation stops at the receiver input. I still need to check what reaches the latch and compare the timing with a measured waveform.
+
 ## Bench note · Why I stopped trusting one of my plots
 
 I changed a resistor in the board drawing and got exactly the same curve. I went back to the input table and found the old value there.
