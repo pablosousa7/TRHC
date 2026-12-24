@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Why the same 49 errors kept coming back
+
+I changed the light monitor and ran the same 3,888 simulated readings again. I got the same 49 wrong. In 30 cases I saw a signal where there was none. In the other 19 I missed a signal. I never confused the two polarities.
+
+I went back one step and compared what the circuit saw with what it kept. I found eight output codes that each stood for more than one answer. Even if I could pick the best answer for every code after seeing all the labels, I’d still get at least 26 readings wrong on this set.
+
+In the simulation I could still see differences in the voltages before the final decision. A finer virtual probe kept those differences in the quiet test. Then I constructed a disturbance in the noise model that made a blank look just like a signal at all the inputs to that decision. I can reproduce that example at three time resolutions. I don’t know how often it would happen on a physical board.
+
+The light monitor did pick up a few more short interruptions. With a response time of 55 nanoseconds assumed for both setups, it caught 6,721 of 9,000 before the light came back, up from 6,655. At the much slower setting of one microsecond it caught four, up from two. I’ve kept the previous setup available while I investigate the sensitivity to noise.
+
 ## Bench note · What I missed between two interruptions
 
 I wanted to know why some receivers were still recovering when the light went out a second time. I tried setting up each simulated receiver before the test. Once I made that adjustment, I left it alone for both interruptions.
