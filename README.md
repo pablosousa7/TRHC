@@ -8,6 +8,24 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I moved the same disturbance to the other side of the sample
+
+In the last test, a blank gave me a negative reading. I wanted to know whether I could catch that by watching the light going in.
+
+I tried the same 324 cases twice in the board simulator. Each run included blanks and pulses of both signs. First I changed the light at the source. Then I kept the source steady and changed how much light reached the receiver on the way back. I counted a rejected signal as a failure.
+
+| Where I changed the light | Previous setting | With a reference |
+|---|---:|---:|
+| At the source | 60.81% | 2.29% |
+| On the return path | 60.81% | 61.01% |
+| Steady light, for comparison | 0.68% | 1.58% |
+
+These are estimated failure rates for one simulated setup with noise. I chose fairly abrupt changes for the first two rows. I don’t know how often they’ll happen in use.
+
+There was another surprise. I switched the light off entirely and the first version gave me a perfectly ordinary zero. The circuit was supplying enough of its own signal to hide the failure. I changed the limits and tried cutting the light in three places. The revised version flagged all three cuts at the nominal settings.
+
+I’m keeping the reference as a test option. It helped when the source got brighter or dimmer. A change on the way back was invisible to it, and under steady light it made the reading worse.
+
 ## Bench note · What got through on a blank
 
 One strong pulse kept getting rejected in the simulation. I moved the receiver’s operating point and kept the gain the same. The pulse came through on all three time steps I tried. The weak pulse from my last note still had about a 1.27% chance of being missed with 20% of the light gone.
