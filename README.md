@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What happened when I tried the same pulse with a blank input
+
+I had a positive signal that came back negative. After a change to the receiver, I got the right sign at all three drive settings. Then I tried the same pulse with the input blank. The board reported a negative signal every time.
+
+I added a way to put two readings side by side on the virtual bench. I could see a difference in the voltages. By the time the circuit made its decision, the blank looked exactly like 22 negative readings in my test set.
+
+I kept the settings fixed and tried 1,296 new light patterns with three inputs each. The change corrected 65 readings and spoiled 45. The error count fell from 113 to 93 out of 3,888. All three sign reversals disappeared in that run.
+
+With noise added, I still saw 3,010 reversals, down from 7,968 in 11,943,936 simulated readings per version. The overall error rate fell from 3.37% to 2.93%. Two of the four groups got worse. These are different patterns from my previous note, so each comparison here uses its own baseline.
+
+I also tried using the voltage difference to catch false alarms. That would have silenced about eleven good signals for every false alarm it caught. I left it out. Both versions are still on the virtual bench. I haven’t measured a physical board.
+
 ## Bench note · When two different inputs look the same
 
 I went back to a light pulse that had fooled the receiver. The input was blank, but the board reported a signal. With the new settings the reading stayed at zero. Then I turned up the drive in a separate test and saw a mistake I care about more. A positive input came back negative.
