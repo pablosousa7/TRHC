@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I stopped assuming every reading started from zero
+
+I went back to the two light pulses that gave me the same reading. I found an assumption in my simulation that I should have questioned sooner. I was starting each measurement with the sampling capacitors discharged. On the next reading, some of the previous charge can still be there.
+
+I added a control for that starting voltage and changed how the receiver samples the pulse. At the nominal settings I could finally tell the blank from the negative input at each of the twelve combinations of drive and initial charge I tried.
+
+Then I added noise. On the two troublesome pulses, tested with all three possible inputs, the error rate dropped from 32.86% to 14.06%. These are the very cases I used to work on the design. I wanted to know what would happen on other pulses.
+
+| Receiver change | Reference error rate | Trial error rate |
+| --- | ---: | ---: |
+| First adjustment | 2.76% | 3.06% |
+| Including noise while choosing the parts | 2.99% | 2.86% |
+
+I used a different set of 1,296 fresh light patterns for each row. Within a row, both circuits saw the same patterns and noise seeds, giving 11,943,936 simulated readings per circuit. The second design cut sign reversals from 2,793 to 1,239 overall. In one group they rose from 555 to 872.
+
+I could get the error on the two difficult pulses down to 4.89% by changing one more component. Ten checks that had passed then failed. I kept that change out of the board design. I still need to establish how much variation the receiver can tolerate. All these figures come from simulation.
+
 ## Bench note · What happened when I tried the same pulse with a blank input
 
 I had a positive signal that came back negative. After a change to the receiver, I got the right sign at all three drive settings. Then I tried the same pulse with the input blank. The board reported a negative signal every time.
