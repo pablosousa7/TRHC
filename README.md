@@ -8,6 +8,23 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What I missed between two interruptions
+
+I wanted to know why some receivers were still recovering when the light went out a second time. I tried setting up each simulated receiver before the test. Once I made that adjustment, I left it alone for both interruptions.
+
+I cut the light for 1.5 microseconds, let it return for 1.5, then cut it again for 1.5. I counted a pair only when the monitor caught each loss before it ended and was ready again before the second one started.
+
+| Simulated test | Previous setup | Adjusted setup |
+| --- | ---: | ---: |
+| Same 9,000 pairs as my last test | 6,516 | 9,000 |
+| Separate sweep of 13,824 limiting cases | 9,934 | 13,824 |
+
+The random trials missed a problem. When I tested close to the points where I change the adjustment, six of 4,096 cases failed. I moved two of those points and ran the same cases again at three time resolutions. All 4,096 passed each time. I used those cases to make the change, so they count as a regression check.
+
+I also lost sensitivity to brief interruptions. For single losses lasting 0.1 to 1.25 microseconds, the monitor asked to block the reading before the light returned in just 2 of 9,000 trials, down from 67. I’m keeping both setups available.
+
+The full readout still made 49 errors in the same 3,888 simulated readings. Catching two interruptions tells me something about the light monitor. I still have to establish how accurately it reads a spin on a physical board.
+
 ## Bench note · Two interruptions in the same reading
 
 I went back to the 41 nanoseconds I reported below. I had let the detector current fall in a single step. When I stretched that transition to 160 nanoseconds in the simulation, 74 of the 512 cases missed the original deadline.
