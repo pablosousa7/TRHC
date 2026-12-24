@@ -8,6 +8,25 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · The pulse I kept coming back to
+
+I went back to the six simulated assemblies where I had been getting false alarms. Changing how I excited the sample helped when there was a signal. On the blanks I got exactly the same count of mistakes. I changed the receiver too, and the false alarm rate on those six fell from 3.11% to 0.35%.
+
+I repeated the test with another set of simulated parts and found three cases where too much power came back toward the source. I kept that design in the comparison. It still had the lowest average error on one set of readings.
+
+I revised the circuit and used data from the same family of capacitors to model both boards. I used the same temperature estimate and the same noise draws for each pair. Here’s how often the receiver made the wrong call.
+
+| Simulated sample | Earlier circuit | Revised circuit |
+|---|---:|---:|
+| Eight assemblies at 45 °C | 3.80% | 1.20% |
+| Eight further assemblies at 42 °C | 1.95% | 0.73% |
+
+I used 160 inputs per assembly, including 32 blanks. I repeated the noise test three times. The revised circuit stayed within the reflected power limit I set across the cases I checked.
+
+There’s one weak pulse at 45 °C that I can now replay on the board in my simulator. The estimated chance of misreading it fell from 46.10% to 20.94%. That’s still roughly one miss in five. If I look at the average alone I’d walk right past it.
+
+These are circuit simulations. I haven’t measured the error on an assembled board.
+
 ## Bench note · I got the weak signal back. Then I checked the blanks.
 
 I used to set the light level at the end of the fibre in the simulation. This time I started at the board’s power supply. Two assemblies with the same circuit could send very different amounts of light to the detector.
