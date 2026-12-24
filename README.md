@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · I put a probe ahead of the display
+
+I could turn the light off just before a reading and see a blank display, which is what I wanted. I’d missed something. Inside the circuit, a signal could still reach another input before it cleared.
+
+I changed both outputs on a test version of the board. With the same interruption, I can now see the sign in memory while the output stays quiet. A steady signal takes about 15 microseconds longer to get through in the nominal simulation. It still arrives before the display needs it.
+
+I ran six million paired timing checks in the simulator. The direct connection left a window for a pulse in 3,892,179 of them. The revised circuit let none of those pulses through. I also tried a sustained signal under each of the same conditions. All arrived on time. Those counts describe the cases I chose to stress. I can’t infer a field failure rate from them.
+
+There’s a catch. When I switched the light back on after 1.5 microseconds, the detector missed the interruption. At 2 microseconds it caught it. That was one simulated setting. The output circuit can only act on a loss the detector registers.
+
+I still counted 49 wrong decisions in the same set of 3,888 readings. The change helps with a brief pulse after a loss of light. It doesn’t help the receiver identify the state.
+
 ## Bench note · When the light cuts out just before a reading
 
 I let the second detector veto a reading on a test version of the board. In one dark test, the old circuit accepted a reading in 1,600 of 4,096 combinations of component and supply limits. With the veto connected, that count fell to zero. These are deliberately chosen extremes. They tell me very little about how often this might happen in use.
