@@ -8,7 +8,17 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
-## Latest study · What if the same reading keeps coming back?
+## Bench note · Why I stopped trusting one of my plots
+
+I changed a resistor in the board drawing and got exactly the same curve. I went back to the input table and found the old value there.
+
+I connected the input probe to the open drawing and ran the test again. This time I could see a difference. With the same brief interruption, one setting produced a pulse long enough to pass my timing check in all six conditions I tried. The other met the same criterion in three. Those are six choices of input and wiring assumptions, so I can't turn that count into a reliability figure.
+
+I also checked the calculation on 393,216 synthetic circuits, in three groups. The local run and a separate run of the same code on Kaggle agreed. That checks repeatability. Both runs can share the same wrong assumption about the board.
+
+The number I still want is the difference between the calculated crossing time and a measured one. I have no physical measurement for that yet.
+
+## Readout study · What if the same reading keeps coming back?
 
 I had a test where the light changed between checks. The last reader did badly on it. I kept the simulated detector counts and changed how I read them. I went from 33,169 correct readings to 131,055 out of 131,072. Four readings I used to get right went the other way.
 
