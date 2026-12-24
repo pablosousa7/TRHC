@@ -8,6 +8,21 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What if the light comes back?
+
+I cut the light for 1.5 microseconds and brought it back. In the nominal simulation the old circuit missed the interruption. The new one caught it on both outputs. Then I changed how long I let the detector take to respond.
+
+| Simulated interruption | Previous board | Revised board |
+| --- | ---: | ---: |
+| 1.5 µs, fast response | 1,034,963 | 4,911,635 |
+| 1.5 µs, extra voltage margin and variable delay | 0 | 2,782 |
+| 3 µs, same extra margin and delay range | 2,275,667 | 5,294,131 |
+| 4.4 µs, same extra margin and delay range | 5,993,943 | 6,000,000 |
+
+Each entry counts how often the monitor had enough time to register a loss in the same six million simulated cases. I gave it no credit for time during recovery. The short gap is the one I still want to understand. The answer depends heavily on how the detector responds to a slowly falling voltage.
+
+I also replayed the same 3,888 readings at three time steps. Both versions made the same 49 classification errors. These tests tell me about the interruption detector. Spin readout accuracy remains an open question.
+
 ## Bench note · I put a probe ahead of the display
 
 I could turn the light off just before a reading and see a blank display, which is what I wanted. I’d missed something. Inside the circuit, a signal could still reach another input before it cleared.
