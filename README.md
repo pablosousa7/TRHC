@@ -8,6 +8,21 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · The blank reading that changed my mind
+
+My first change caught a short interruption in the light. Then a blank sample turned positive. I’d changed the electrical load on the detector. I corrected that and ran the old samples again.
+
+For the comparison I used the same 1.5 microsecond interruption on both versions, with extra voltage margin and a range of response delays. I also gave the older circuit credit for the time it could still register the interruption as the light came back.
+
+| Simulation | Interruptions detected |
+| --- | ---: |
+| Previous circuit, including recovery time | 7,803 of 6,000,000 |
+| Revised circuit, before the light returned | 6,000,000 of 6,000,000 |
+
+That second number looked a little too clean. I ran a separate circuit calculation that tracks charge at both inputs and limits how far the amplifier can swing. All 512 conditions passed at three integration steps. The slowest needed about 1.459 microseconds. That leaves roughly 41 nanoseconds.
+
+At one microsecond the revised circuit still missed nearly a quarter of the cases in the larger simulation. The quick calculation reached the amplifier’s lower voltage limit in roughly three quarters of the 1.5 microsecond cases. I’m particularly interested in what happens when a second interruption follows the first. And when I replayed the original 3,888 readings, the same 49 errors were still there. I haven't measured these timings on a manufactured board.
+
 ## Bench note · What if the light comes back?
 
 I cut the light for 1.5 microseconds and brought it back. In the nominal simulation the old circuit missed the interruption. The new one caught it on both outputs. Then I changed how long I let the detector take to respond.
