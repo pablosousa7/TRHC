@@ -8,7 +8,17 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
-## Bench note · The fault moved
+## Bench note · I had to change where I measured the current
+
+I went back to the test that gave me a zero. I had put a threshold in the simulation and the model ignored everything below it. When I followed the current in the coil from the start, I found it was already at 3.70 mA when I asked the circuit to stop.
+
+That changed the experiment. This time I waited for each version to reach 1 mA, then interrupted it. The current kept climbing. In the previous version it peaked at 9.15 mA. With one component value changed, it peaked at 2.37 mA.
+
+I tried the same thing much later in the pulse. At 70 mA the two peaks were only about 0.09 mA apart. The change also delayed the rise of the pulse I actually want by about 1.69 microseconds.
+
+These are circuit simulations. I still need to check what that delay does to the optical measurement. I’ve left the earlier entry below so the change in method is visible.
+
+## Earlier threshold model · The fault moved
 
 When I changed the circuit and repeated the interruption at exactly the same time, the simulation showed no current.
 
