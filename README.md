@@ -8,6 +8,22 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · Where the pulse disappeared
+
+I went back to the 5,063 cases that failed at 45 pF. In 1,512 of them the model delivered no pulse to the latch. In 3,546 the voltage stayed too high. The last five were easy to misread. They reached the right voltage, but the pulses were between 2.657 and 2.695 ns wide. The minimum was 2.7 ns.
+
+I kept the board layout and changed five resistor values. I also added the electrical load of the comparator inputs to the bench. In one of the cases I traced, the original signal stayed past the sensing threshold for 3.545 ns. The revised circuit held it there for 6.713 ns. My model allows for a loss of 5 ns along that path. I still need to measure that assumption.
+
+| Simulation at 45 pF | Cases | Failures |
+| --- | ---: | ---: |
+| Previous circuit, original test | 124,416 | 5,063 |
+| Revised circuit, original test | 124,416 | 0 |
+| Revised circuit, loaded inputs | 124,416 | 0 |
+
+I tried to find out how far that result would hold. At 50 pF with the input load included, 390 cases failed. I also shortened the opening of the contact from 10 to 9.5 ns. At 45 pF, 61 cases failed in the group of 41,472 I checked. The revised circuit asks more current from the driver.
+
+These are simulations of a control signal. I’m keeping the time and load limits with the results so I can check both when I have a board to measure.
+
 ## Bench note · One command, two crossings
 
 I thought I could fix a current peak by changing one resistor. Then I disconnected the long trace in the simulation. The peak dropped, but it was still above my target. That sent me back to the short piece of copper right at the controller.
