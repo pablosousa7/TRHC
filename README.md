@@ -8,6 +8,18 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · What happens when the contact closes again?
+
+I had been shortening the interruption to see how fast the reset could respond. I tried the other direction and left the contact open for 6 ms while holding the command steady.
+
+In the earlier simulation, closing the contact produced the kind of transition the latch uses to accept a new request. I had never sent one. The reset also rose too slowly to predict the latch state reliably. I changed the routing so that reconnecting the contact can’t recharge the request filter through that path.
+
+In 31,104 simulated sequences with the longer interruption, the revised circuit kept the earlier result blocked. I then released the command for 6 ms and applied it again. Every sequence produced a fresh edge. A shorter pause of 1 ms missed the new request in my nominal case.
+
+I also repeated the short interruption test at 50 pF. With the same positive input bias, the earlier layout failed 1,887 of 124,416 cases at 8 ns. The new one passed that set. At 7.5 ns I still counted 29 failures.
+
+This is a simulation of the control circuit with power and command initially stable. I still need to verify startup and the timing of the actual components. These tests say nothing about the speed of a quantum operation.
+
 ## Bench note · A reset I could miss
 
 If I interrupt a command and then reconnect it, I want the old result to stay off the display until I ask for it again. I looked at the first part of that sequence. Can the board detect the interruption and deliver a reset?
