@@ -8,6 +8,16 @@ I’m working on a board that combines analog electronics with an optical readou
 
 *I’ve kept the proportions of the board. The parts are illustrative and the connections are omitted.*
 
+## Bench note · A pulse came back
+
+I tried changing the light while the board was reading a signal. At first I left the light at its new level. Then I let it come back before the readout finished. That second test caught something I would have missed.
+
+In the first simulation the previous circuit missed 192 of 324 decisions, including 99 it held back. Changing what I could on the existing board brought that down to 24. Then I moved the disturbance into a part of the readout that mattered more to the new circuit. It missed 93 cases there. The intermediate version had missed 67.
+
+I also tried reading the same signals with a separate probe in the simulator. On a fresh set of 108 disturbances, each tried with three inputs, the circuit missed 88 of 324 decisions and the probe missed 11. Those counts are for the nominal run. With simulated noise the probe missed 7.10% of the trials on that set.
+
+The probe can see information that gets lost before the board makes its decision. I still have to find a way to keep that information in the circuit. These are results from the virtual bench. I haven’t measured the error on a manufactured board.
+
 ## Bench note · I moved the fibre
 
 I’d been changing the brightness by a few percent in the simulation. This time I moved the end of the fibre and let the optics determine how much light reached each detector.
